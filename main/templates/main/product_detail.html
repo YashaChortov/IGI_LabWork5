@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} — АвтоПрестиж{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/product.css' %}">
+{% endblock %}
+
+{% block content %}
+<article itemscope itemtype="http://schema.org/Product">
+
+    <!-- Хлебные крошки -->
+    <ol class="product-breadcrumbs">
+        <li><a href="{% url 'content:home' %}">Главная</a></li>
+        <li><a href="{% url 'main:product_list' %}">Каталог</a></li>
+        <li aria-current="page">{{ product.name }}</li>
+    </ol>
+
+    <div class="product-page">
+
+        <!-- Левая колонка — фото -->
+        <div class="product-gallery">
+            <figure class="product-image-wrap">
+                <picture>
+                    <source media="(max-width: 600px)"
+                            srcset="https://dummyimage.com/500x250/cc0000/fff.png&text={{ product.name|urlencode }} 1x,
+                                    https://dummyimage.com/1000x500/cc0000/fff.png&text={{ product.name|urlencode }} 2x">
+                    <source media="(max-width: 1200px)"
+                            srcset="https://dummyimage.com/1000x500/0066cc/fff.png&text={{ product.name|urlencode }} 1x,
+                                    https://dummyimage.com/2000x1000/0066cc/fff.png&text={{ product.name|urlencode }} 2x">
+
+                    <img src="https://dummyimage.com/1600x800/28a745/fff.png&text={{ product.name|urlencode }}"
+                         alt="Фото {{ product.name }}"
+                         loading="lazy">
+                </picture>
+                <figcaption class="product-image-caption">
+                    Изображение {{ product.name }} (адаптивное)
+                </figcaption>
+            </figure>
+        </div>
+
+        <!-- Правая колонка — информация -->
+        <div class="product-info">
+
+            <!-- Тип товара -->
+            <span class="product-type-label">{{ product.product_type.name }}</span>
+
+            <!-- Название -->
+            <h2 class="product-title" itemprop="name">{{ product.name }}</h2>
+
+            <!-- Плашка в наличии -->
+            <span class="product-badge">В наличии</span>
+
+            <!-- Цена -->
+            <div class="product-price" itemprop="offers" itemscope itemtype="http://schema.org/Offer">
+                <meta itemprop="priceCurrency" content="BYN">
+                <span class="product-price__value" itemprop="price">{{ product.price }}</span>
+                <span class="product-price__currency">BYN</span>
+            </div>
+
+            <!-- Характеристики -->
+            <dl class="product-meta">
+                <dt>Производитель</dt>
+                <dd>{{ product.manufacturer.name }}</dd>
+
+                <dt>Тип</dt>
+                <dd>{{ product.product_type.name }}</dd>
+
+                <dt>Артикул</dt>
+                <dd>#{{ product.pk|stringformat:"05d" }}</dd>
+            </dl>
+
+            <!-- Кнопка заказа -->
+            {% if user.is_authenticated and user.is_client %}
+                <form action="{% url 'main:cart_add' product.pk %}" method="post" class="product-order-form">
+                    {% csrf_token %}
+                    <div class="quantity-control">
+                        <input type="number"
+                               id="qty"
+                               name="quantity"
+                               value="1"
+                               min="1"
+                               max="99"
+                               required
+                               aria-label="Количество">
+                    </div>
+                    <button type="submit" class="btn-add-cart">
+                        <span class="btn-add-cart__icon">🛒</span>
+                        <span>Добавить в корзину</span>
+                    </button>
+                </form>
+            {% elif not user.is_authenticated %}
+                <div class="product-notice">
+                    <a href="{% url 'users:login' %}">Войдите</a> или
+                    <a href="{% url 'users:signup' %}">зарегистрируйтесь</a>,
+                    чтобы добавить товар в корзину.
+                </div>
+            {% endif %}
+
+            <!-- Назад -->
+            <a href="{% url 'main:product_list' %}" class="product-back">
+                <span>←</span> Назад к каталогу
+            </a>
+        </div>
+    </div>
+
+    <!-- Описание -->
+    {% if product.description %}
+    <section class="product-description">
+        <h3>Описание</h3>
+        <p itemprop="description">{{ product.description }}</p>
+    </section>
+    {% endif %}
+
+</article>
+{% endblock %}

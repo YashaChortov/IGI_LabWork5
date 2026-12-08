@@ -1,49 +1,27 @@
 {% extends 'base.html' %}
-
 {% block title %}Контакты — АвтоПрестиж{% endblock %}
 
 {% block content %}
 <h2>Наши сотрудники</h2>
 
-<table>
-    <caption>Контактные данные сотрудников</caption>
-    <thead>
-        <tr>
-            <th id="h-photo">Фото</th>
-            <th id="h-name">ФИО</th>
-            <th id="h-pos">Должность</th>
-            <th id="h-phone">Телефон</th>
-            <th id="h-mail">Email</th>
-            <th id="h-desc">Описание работ</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for contact in contacts %}
-        <tr>
-            <td headers="h-photo">
-                {% if contact.photo %}
-                    <img src="{{ contact.photo.url }}"
-                         alt="Фото {{ contact.employee.full_name }}"
-                         width="150" height="150" loading="lazy">
-                {% else %}
-                    Нет фото
-                {% endif %}
-            </td>
-            <td headers="h-name">{{ contact.employee.full_name }}</td>
-            <td headers="h-pos">{{ contact.employee.position }}</td>
-            <td headers="h-phone">
-                <a href="tel:{{ contact.employee.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ contact.employee.phone }}</a>
-            </td>
-            <td headers="h-mail">
-                <a href="mailto:{{ contact.employee.email }}">{{ contact.employee.email }}</a>
-            </td>
-            <td headers="h-desc">{{ contact.description|default:"—" }}</td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="6">Контакты пока не заполнены.</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<ul class="contacts-flex">
+    {% for contact in contacts %}
+    <li>
+        {% if contact.photo %}
+            <img src="{{ contact.photo.url }}" alt="Фото {{ contact.employee.full_name }}">
+        {% else %}
+            <img src="https://i.pravatar.cc/300?u={{ contact.pk }}" alt="Фото {{ contact.employee.full_name }}">
+        {% endif %}
+        <h3>{{ contact.employee.full_name }}</h3>
+        <p><strong>{{ contact.employee.position }}</strong></p>
+        <p>{{ contact.description|default:"—" }}</p>
+        <p>
+            <a href="tel:{{ contact.employee.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ contact.employee.phone }}</a>
+        </p>
+        <p><a href="mailto:{{ contact.employee.email }}">{{ contact.employee.email }}</a></p>
+    </li>
+    {% empty %}
+    <li>Контактов пока нет.</li>
+    {% endfor %}
+</ul>
 {% endblock %}
