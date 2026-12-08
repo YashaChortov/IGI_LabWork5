@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Словарь терминов — АвтоПрестиж{% endblock %}
+
+{% block content %}
+<article class="faq-page">
+    <h2>Словарь терминов и понятий</h2>
+
+    <p class="no-indent"><a href="#faq-end">Перейти в конец списка ↓</a></p>
+
+    <blockquote cite="https://developer.mozilla.org/ru/docs/Web/HTML">
+        <p>HTML — это язык гипертекстовой разметки документов.</p>
+        <footer>— <cite>MDN Web Docs</cite></footer>
+    </blockquote>
+
+    <p>
+        <dfn title="Веб-фреймворк">Django</dfn> — высокоуровневый Python-фреймворк.
+    </p>
+    <p>
+        Аббревиатура <abbr title="Content Management System">CMS</abbr> расшифровывается как система управления контентом.
+    </p>
+
+    <h3>Часто задаваемые вопросы</h3>
+
+    {% for item in faqs %}
+    <details>
+        <summary>
+            {{ item.question }}
+            <small>(<time datetime="{{ item.added_at|date:'Y-m-d\TH:i:s' }}">{{ item.added_at|date:"d/m/Y" }}</time>)</small>
+        </summary>
+        <p>{{ item.answer }}</p>
+    </details>
+    {% empty %}
+    <p>Вопросов пока нет.</p>
+    {% endfor %}
+
+    <h3>Полезные термины</h3>
+    <ul class="styled-list">
+        <li><strong>HTML</strong> — язык гипертекстовой разметки</li>
+        <li><strong>CSS</strong> — каскадные таблицы стилей</li>
+        <li><strong>DOM</strong> — объектная модель документа</li>
+        <li><strong>HTTP</strong> — протокол передачи гипертекста</li>
+    </ul>
+
+    <h3>Пример листинга кода</h3>
+    <pre><code>def hello():
+    print("Привет, мир!")</code></pre>
+    <p class="no-indent">Результат: <samp>Привет, мир!</samp></p>
+    <p class="no-indent">Введите в консоли: <kbd>python manage.py runserver</kbd></p>
+    <p class="no-indent">Переменная <var>x</var> равна 10.</p>
+
+    <h3>Стихотворение</h3>
+    <p class="poem">
+        Я помню чудное мгновенье:<br>
+        Перед мной явилась ты,<br>
+        Как мимолётное виденье,<br>
+        Как гений чистой красоты.
+    </p>
+    <p>
+        Очень длинное слово для проверки переноса:
+        метоксихлор<wbr>диэтиламино<wbr>метил<wbr>бутил<wbr>амино<wbr>акридин
+    </p>
+
+    <h3>Цитаты</h3>
+    <p>Цитата на французском: <q lang="fr">Ce que femme veut, Dieu le veut</q>.</p>
+    <p>Цитата на немецком: <q lang="de">Der Mensch, versuche die Götter nicht</q>.</p>
+    <p>Цитата на английском: <q lang="en">To be or not to be</q>.</p>
+
+    <p id="faq-end" class="no-indent"><a href="#">↑ Наверх</a></p>
+</article>
+{% endblock %}

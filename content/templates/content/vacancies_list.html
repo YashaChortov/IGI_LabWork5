@@ -1,19 +1,17 @@
-{% extends "base.html" %}
-
-{% block title %}Вакансии - Автосалон{% endblock %}
+{% extends 'base.html' %}
+{% block title %}Вакансии — АвтоПрестиж{% endblock %}
 
 {% block content %}
 <h2>Вакансии</h2>
 
+<div class="vacancies-list">
     {% for vacancy in vacancies %}
-        <div class="vacancy">
-            <h3>{{ vacancy.title }}</h3>
+        <details class="vacancy">
+            <summary>{{ vacancy.title }}</summary>
             <p>{{ vacancy.description }}</p>
-            <small>Опубликовано: {{ vacancy.published_at|date:"d/m/Y" }}</small>
-        </div>
+        </details>
     {% empty %}
-        <p>Пока нет вакансий.</p>
+        <p>Вакансий пока нет.</p>
     {% endfor %}
-
+</div>
 {% endblock %}
-
