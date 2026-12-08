@@ -1,0 +1,387 @@
+/* ============================================================
+   catalog.css — стили каталога товаров (/products/)
+   ============================================================ */
+
+/* ---------- Шапка каталога ---------- */
+.catalog-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--accent);
+}
+.catalog-header h2 {
+    margin: 0;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+.catalog-count {
+    color: var(--text-muted);
+    font-size: 0.95em;
+    font-weight: 500;
+}
+.catalog-count strong {
+    color: var(--accent-bright);
+    font-family: var(--font-alt);
+    font-size: 1.15em;
+}
+
+/* ---------- Панель фильтров и сортировки ---------- */
+.catalog-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    padding: 1em 1.2em;
+    margin-bottom: 1.5rem;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+}
+.catalog-toolbar label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    font-size: 0.8em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+.catalog-toolbar select,
+.catalog-toolbar input[type="search"] {
+    min-width: 180px;
+    padding: 0.5em 0.8em;
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.catalog-toolbar select:focus,
+.catalog-toolbar input[type="search"]:focus {
+    outline: none;
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+/* ---------- Сетка каталога ---------- */
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.4rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ---------- Карточка товара ---------- */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+}
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 36px var(--accent-glow);
+}
+
+/* Ярлычок типа товара */
+.product-card__type {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 0.3em 0.8em;
+    background: rgba(13, 13, 13, 0.85);
+    backdrop-filter: blur(6px);
+    color: var(--accent-bright);
+    font-size: 0.72em;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 20px;
+    border: 1px solid var(--accent-dark);
+    z-index: 2;
+}
+
+/* Картинка */
+.product-card__image {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--bg-elevated);
+}
+.product-card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.product-card:hover .product-card__image img {
+    transform: scale(1.08);
+}
+
+/* Тело карточки */
+.product-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1.1em 1.2em 1.3em;
+    flex: 1;
+}
+
+.product-card__title {
+    font-family: var(--font-alt);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    min-height: 2.7em;
+}
+.product-card__title a {
+    color: inherit;
+}
+.product-card__title a:hover {
+    color: var(--accent-bright);
+    text-decoration: none;
+}
+
+.product-card__manufacturer {
+    color: var(--text-dim);
+    font-size: 0.85em;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Низ карточки — цена и кнопка */
+.product-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-top: auto;
+    padding-top: 0.7rem;
+    border-top: 1px dashed var(--border);
+}
+.product-card__price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.3em;
+}
+.product-card__price-value {
+    font-family: var(--font-alt);
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--accent-bright);
+    line-height: 1;
+    text-shadow: 0 0 12px var(--accent-glow);
+}
+.product-card__price-currency {
+    color: var(--text-muted);
+    font-size: 0.8em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* Кнопка «Подробнее» */
+.product-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0.5em 0.95em;
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color: #fff;
+    font-size: 0.85em;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+.product-card__link:hover {
+    background: var(--accent-bright);
+    color: #fff;
+    text-decoration: none;
+    transform: translateX(3px);
+}
+
+/* ---------- Пустое состояние ---------- */
+.catalog-empty {
+    grid-column: 1 / -1;
+    padding: 3em 1em;
+    text-align: center;
+    background: var(--bg-surface-2);
+    border: 2px dashed var(--border);
+    border-radius: 14px;
+    color: var(--text-muted);
+}
+.catalog-empty__icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 0.3em;
+    filter: drop-shadow(0 0 20px var(--accent-glow));
+}
+
+/* ---------- Мобильная адаптация ---------- */
+@media (max-width: 700px) {
+    .catalog-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .catalog-toolbar {
+        flex-direction: column;
+        gap: 0.6rem;
+        padding: 0.9em 1em;
+    }
+    .catalog-toolbar label {
+        width: 100%;
+    }
+    .catalog-toolbar select,
+    .catalog-toolbar input[type="search"] {
+        width: 100%;
+        min-width: 0;
+    }
+    .catalog-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .product-card__body {
+        padding: 0.9em 1em 1.1em;
+    }
+    .product-card__title {
+        font-size: 0.95rem;
+    }
+    .product-card__price-value {
+        font-size: 1.2rem;
+    }
+}
+
+/* ---------- Кнопки фильтра ---------- */
+.catalog-toolbar__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: flex-end;
+    margin-left: auto;
+}
+.btn-apply,
+.btn-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4em;
+    padding: 0.55em 1.3em;
+    font-family: var(--font-alt);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.btn-apply {
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px var(--accent-glow);
+}
+.btn-apply:hover {
+    background: var(--accent-bright);
+    border-color: var(--accent-bright);
+    color: #fff;
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+.btn-reset {
+    background: transparent;
+    color: var(--text-muted);
+    border-color: var(--border);
+}
+.btn-reset:hover {
+    background: var(--bg-hover);
+    color: var(--accent-bright);
+    border-color: var(--accent);
+    text-decoration: none;
+}
+
+/* ---------- Фикс для картинок в карточке каталога ---------- */
+/* Картинка теперь 16:8 (пропорция 2:1), а не 4:3 — переопределяем */
+.product-card__image {
+    aspect-ratio: auto;         /* отключаем фиксированное 4:3 */
+    padding: 0;                 /* убираем возможные отступы */
+    background: transparent;
+    line-height: 0;             /* убирает пробел под инлайн-картинкой */
+}
+.product-card__image picture {
+    display: block;
+    width: 100%;
+}
+.product-card__image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0;
+    transition: transform 0.5s ease;
+}
+
+/* ---------- Пустое состояние (уточнение) ---------- */
+.catalog-empty h3 {
+    color: var(--text-primary);
+    font-family: var(--font-alt);
+    font-size: 1.4rem;
+    margin: 0.3em 0 0.5em;
+}
+.catalog-empty p {
+    text-indent: 0;
+    margin-bottom: 1.5em;
+}
+
+/* ---------- Мобильная адаптация тулбара ---------- */
+@media (max-width: 900px) {
+    .catalog-toolbar {
+        grid-template-columns: 1fr 1fr;
+        display: grid;
+        gap: 0.7rem;
+    }
+    .catalog-toolbar__actions {
+        grid-column: 1 / -1;
+        margin-left: 0;
+        justify-content: stretch;
+    }
+    .catalog-toolbar__actions > * {
+        flex: 1;
+    }
+}
+@media (max-width: 500px) {
+    .catalog-toolbar {
+        grid-template-columns: 1fr;
+    }
+    .btn-apply,
+    .btn-reset {
+        padding: 0.6em 1em;
+        font-size: 0.85rem;
+    }
+}
