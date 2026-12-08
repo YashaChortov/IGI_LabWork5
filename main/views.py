@@ -5,11 +5,90 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib import messages
 
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
+from django.db.models import Q
+from .models import Product, Manufacturer, ProductType
 
+
+def product_list(request):
+    # Базовый queryset с жадной загрузкой связанных
+    products = Product.objects.select_related(
+        'manufacturer', 'product_type'
+    ).all()
+
+    # ---------- Поиск по названию ----------
+    q = request.GET.get('q', '').strip()
+    if q:
+        products = products.filter(
+            Q(name__icontains=q) |
+            Q(description__icontains=q)
+        )
+
+    # ---------- Фильтр по производителю ----------
+    mfr_id = request.GET.get('manufacturer', '').strip()
+    if mfr_id and mfr_id.isdigit():
+        products = products.filter(manufacturer_id=int(mfr_id))
+
+    # ---------- Фильтр по типу товара ----------
+    type_id = request.GET.get('type', '').strip()
+    if type_id and type_id.isdigit():
+        products = products.filter(product_type_id=int(type_id))
+
+    # ---------- Фильтр по цене ----------
+    price_min = request.GET.get('price_min', '').strip()
+    if price_min:
+        try:
+            products = products.filter(price__gte=float(price_min))
+        except ValueError:
+            pass
+
+    price_max = request.GET.get('price_max', '').strip()
+    if price_max:
+        try:
+            products = products.filter(price__lte=float(price_max))
+        except ValueError:
+            pass
+
+    # ---------- Сортировка ----------
+    sort = request.GET.get('sort', '').strip()
+    if sort == 'price_asc':
+        products = products.order_by('price')
+    elif sort == 'price_desc':
+        products = products.order_by('-price')
+    elif sort == 'name_asc':
+        products = products.order_by('name')
+    elif sort == 'name_desc':
+        products = products.order_by('-name')
+    else:
+        products = products.order_by('-created_at')  # по умолчанию — новые сверху
+
+    # Считаем активные фильтры (для плашки «сбросить»)
+    has_filters = any([
+        q, mfr_id, type_id, price_min, price_max, sort
+    ])
+
+    return render(request, 'main/product_list.html', {
+        'products': products,
+        'manufacturers': Manufacturer.objects.all().order_by('name'),
+        'product_types': ProductType.objects.all().order_by('name'),
+        'has_filters': has_filters,
+        'current': {
+            'q': q,
+            'manufacturer': mfr_id,
+            'type': type_id,
+            'price_min': price_min,
+            'price_max': price_max,
+            'sort': sort,
+        },
+    })
+
+"""
 def product_list(request):
     products = Product.objects.all()
     return render(request, 'main/product_list.html', {'products': products})
-
+"""
 
 def product_detail(request, pk):
     product = get_object_or_404(Product, pk=pk)
