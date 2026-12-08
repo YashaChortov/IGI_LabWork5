@@ -1,7 +1,7 @@
 import random
 import requests
 from requests.exceptions import RequestException
-
+from django.db.models import Avg, Count
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
@@ -120,7 +120,31 @@ def reviews_list(request):
         ).order_by('-created_at')
     else:
         reviews = Review.objects.filter(approved=True).order_by('-created_at')
-    return render(request, 'content/reviews_list.html', {'reviews': reviews})
+
+    # Статистика по одобренным отзывам
+    stats = Review.objects.filter(approved=True).aggregate(
+        avg_rating=Avg('rating'),
+        total=Count('id'),
+    )
+
+    avg = stats['avg_rating'] or 0
+    total = stats['total'] or 0
+
+    # Правильное склонение слова «отзыв» по русским правилам
+    if total % 10 == 1 and total % 100 != 11:
+        word = "отзыв"
+    elif total % 10 in (2, 3, 4) and total % 100 not in (12, 13, 14):
+        word = "отзыва"
+    else:
+        word = "отзывов"
+
+    return render(request, 'content/reviews_list.html', {
+        'reviews': reviews,
+        'avg_rating': avg,                 # 3.9 (для числа)
+        'avg_rating_rounded': round(avg),  # 4   (для звёзд)
+        'total_reviews': total,
+        'reviews_word': word,              # «отзыв» / «отзыва» / «отзывов»
+    })
 
 
 @login_required
