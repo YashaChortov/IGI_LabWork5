@@ -11,46 +11,88 @@
 
     <title>{% block title %}АвтоПрестиж{% endblock %}</title>
 
-    <link rel="icon" type="image/x-icon" href="{% static 'favicon-32x32.png' %}">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+
+    <!-- Для других css файлов -->
+    {% block extra_css %}{% endblock %}
 </head>
 <body>
+    <!-- Чекбокс для бургер-меню (управляет aside на мобильных) -->
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden>
+
+    <!-- Прелоадер -->
+    <div class="preloader" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
     <header>
-        <h1>АвтоПрестиж</h1>
+        <div class="header-top">
+            <a href="{% url 'content:home' %}" class="brand">
+                <img src="{% static 'logo.png' %}" alt="Логотип АвтоПрестиж" class="brand-logo" width="40" height="40">
+                <h1 class="company-name">АвтоПрестиж</h1>
+            </a>
+            <button type="button" id="theme-toggle" class="btn-apply" aria-label="Переключить тему">🌙</button>
+
+            <label for="nav-toggle" class="burger-btn" aria-label="Открыть меню" title="Меню">
+                <span></span><span></span><span></span>
+            </label>
+        </div>
+
         <nav aria-label="Основная навигация">
             <ul>
-                <li><a href="{% url 'content:home' %}" accesskey="h" title="На главную">Главная</a></li>
-                <li><a href="{% url 'main:product_list' %}">Каталог</a></li>
-                <li><a href="{% url 'content:about' %}">О компании</a></li>
-                <li><a href="{% url 'content:news_list' %}">Новости</a></li>
-                <li><a href="{% url 'content:faq_list' %}">Словарь</a></li>
-                <li><a href="{% url 'main:contact_list' %}">Контакты</a></li>
-                <li><a href="{% url 'content:vacancies_list' %}">Вакансии</a></li>
-                <li><a href="{% url 'content:reviews_list' %}">Отзывы</a></li>
-                <li><a href="{% url 'content:promocodes' %}">Промокоды</a></li>
-                <li><a href="{% url 'content:privacy' %}">Политика</a></li>
+                <li><a href="{% url 'content:home' %}"
+                       class="{% if request.resolver_match.view_name == 'content:home' %}active{% endif %}"
+                       accesskey="h" title="На главную">Главная</a></li>
+                <li><a href="{% url 'main:product_list' %}"
+                       class="{% if 'product' in request.resolver_match.view_name %}active{% endif %}">Каталог</a></li>
+                <li><a href="{% url 'content:about' %}"
+                       class="{% if request.resolver_match.view_name == 'content:about' %}active{% endif %}">О компании</a></li>
+                <li><a href="{% url 'content:news_list' %}"
+                       class="{% if 'news' in request.resolver_match.view_name %}active{% endif %}">Новости</a></li>
+                <li><a href="{% url 'content:faq_list' %}"
+                       class="{% if request.resolver_match.view_name == 'content:faq_list' %}active{% endif %}">Словарь</a></li>
+                <li><a href="{% url 'main:contact_list' %}"
+                       class="{% if request.resolver_match.view_name == 'main:contact_list' %}active{% endif %}">Контакты</a></li>
+                <li><a href="{% url 'content:vacancies_list' %}"
+                       class="{% if 'vacanc' in request.resolver_match.view_name %}active{% endif %}">Вакансии</a></li>
+                <li><a href="{% url 'content:reviews_list' %}"
+                       class="{% if 'review' in request.resolver_match.view_name %}active{% endif %}">Отзывы</a></li>
+                <li><a href="{% url 'content:promocodes' %}"
+                       class="{% if request.resolver_match.view_name == 'content:promocodes' %}active{% endif %}">Промокоды</a></li>
+                <li><a href="{% url 'content:privacy' %}"
+                       class="{% if request.resolver_match.view_name == 'content:privacy' %}active{% endif %}">Политика</a></li>
 
                 {% if user.is_authenticated %}
-                    <li><a href="{% url 'main:cart' %}" title="Корзина">🛒 Корзина</a></li>
-                    <li><a href="{% url 'main:my_orders' %}">Мои заказы</a></li>
-                    <li>Привет, <strong>{{ user.username }}</strong>!</li>
+                    <li><a href="{% url 'main:cart' %}"
+                           class="{% if 'cart' in request.resolver_match.view_name %}active{% endif %}"
+                           title="Корзина">🛒 Корзина</a></li>
+                    <li><a href="{% url 'main:my_orders' %}"
+                           class="{% if 'my_orders' in request.resolver_match.view_name %}active{% endif %}">Мои заказы</a></li>
+                    <li><span class="user-greeting">Привет, <strong>{{ user.username }}</strong>!</span></li>
                     <li>
-                        <form method="post" action="{% url 'users:logout' %}">
+                        <form method="post" action="{% url 'users:logout' %}" class="inline-form">
                             {% csrf_token %}
-                            <button type="submit">
-                                Выйти
-                            </button>
+                            <button type="submit" class="link-button">Выйти</button>
                         </form>
                     </li>
-                                    {% else %}
+                {% else %}
                     <li><a href="{% url 'users:login' %}">Войти</a></li>
                     <li><a href="{% url 'users:signup' %}">Регистрация</a></li>
                 {% endif %}
 
                 {% if user.is_employee or user.is_superuser %}
-                    <li><a href="{% url 'main:order_list' %}">Заказы</a></li>
-                    <li><a href="{% url 'main:client_list' %}">Клиенты</a></li>
-                    <li><a href="{% url 'analytics:sales_report' %}">Аналитика</a></li>
+                    <li><a href="{% url 'main:order_list' %}"
+                           class="{% if 'order_list' in request.resolver_match.view_name %}active{% endif %}">Заказы</a></li>
+                    <li><a href="{% url 'main:client_list' %}"
+                           class="{% if 'client_list' in request.resolver_match.view_name %}active{% endif %}">Клиенты</a></li>
+                    <li><a href="{% url 'analytics:sales_report' %}"
+                           class="{% if 'sales' in request.resolver_match.view_name %}active{% endif %}">Аналитика</a></li>
                 {% endif %}
                 {% if user.is_superuser %}
                     <li><a href="/admin/" target="_blank">Админка</a></li>
@@ -59,48 +101,62 @@
         </nav>
     </header>
 
-    {% if messages %}
-        <aside aria-label="Сообщения">
-            {% for message in messages %}
-                <p class="msg-{{ message.tags }}">{{ message }}</p>
-            {% endfor %}
+    <div class="layout">
+        <!-- Overlay для закрытия меню на мобильных -->
+        <label for="nav-toggle" class="overlay" aria-hidden="true"></label>
+
+        <aside>
+            <label for="nav-toggle" class="aside-close" aria-label="Закрыть меню">×</label>
+            <h2>Разделы сайта</h2>
+            <nav aria-label="Боковая навигация">
+                <ul>
+                    <li><a href="{% url 'content:home' %}"
+                           class="{% if request.resolver_match.view_name == 'content:home' %}active{% endif %}">Главная</a></li>
+                    <li><a href="{% url 'main:product_list' %}"
+                           class="{% if 'product' in request.resolver_match.view_name %}active{% endif %}">Каталог</a></li>
+                    <li><a href="{% url 'content:about' %}"
+                           class="{% if request.resolver_match.view_name == 'content:about' %}active{% endif %}">О компании</a></li>
+                    <li><a href="{% url 'content:news_list' %}"
+                           class="{% if 'news' in request.resolver_match.view_name %}active{% endif %}">Новости</a></li>
+                    <li><a href="{% url 'content:faq_list' %}"
+                           class="{% if request.resolver_match.view_name == 'content:faq_list' %}active{% endif %}">Словарь</a></li>
+                    <li><a href="{% url 'main:contact_list' %}"
+                           class="{% if request.resolver_match.view_name == 'main:contact_list' %}active{% endif %}">Контакты</a></li>
+                    <li><a href="{% url 'content:vacancies_list' %}"
+                           class="{% if 'vacanc' in request.resolver_match.view_name %}active{% endif %}">Вакансии</a></li>
+                    <li><a href="{% url 'content:reviews_list' %}"
+                           class="{% if 'review' in request.resolver_match.view_name %}active{% endif %}">Отзывы</a></li>
+                    <li><a href="{% url 'content:promocodes' %}"
+                           class="{% if request.resolver_match.view_name == 'content:promocodes' %}active{% endif %}">Промокоды</a></li>
+                    <li><a href="{% url 'content:privacy' %}"
+                           class="{% if request.resolver_match.view_name == 'content:privacy' %}active{% endif %}">Политика</a></li>
+                </ul>
+            </nav>
         </aside>
-    {% endif %}
 
-    <aside>
-        <h2>Разделы сайта</h2>
-        <nav>
-            <ul>
-                <li><a href="{% url 'content:home' %}">Главная</a></li>
-                <li><a href="{% url 'main:product_list' %}">Каталог</a></li>
-                <li><a href="{% url 'content:about' %}">О компании</a></li>
-                <li><a href="{% url 'content:news_list' %}">Новости</a></li>
-                <li><a href="{% url 'content:faq_list' %}">Словарь</a></li>
-                <li><a href="{% url 'main:contact_list' %}">Контакты</a></li>
-                <li><a href="{% url 'content:vacancies_list' %}">Вакансии</a></li>
-                <li><a href="{% url 'content:reviews_list' %}">Отзывы</a></li>
-                <li><a href="{% url 'content:promocodes' %}">Промокоды</a></li>
-                <li><a href="{% url 'content:privacy' %}">Политика</a></li>
-            </ul>
-        </nav>
-    </aside>
-
-    <main>
-        {% block content %}{% endblock %}
-    </main>
+        <main>
+            {% if messages %}
+                <div class="messages" aria-label="Сообщения">
+                    {% for message in messages %}
+                        <p class="msg-{{ message.tags }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% block content %}{% endblock %}
+        </main>
+    </div>
 
     <footer>
-        <p>
-            <small>&copy; {% now "Y" %} АвтоПрестиж. Все права защищены.</small>
-        </p>
+        <p><small>&copy; {% now "Y" %} АвтоПрестиж. Все права защищены.</small></p>
         <address>
             г. Минск, ул. Примерная, 1<br>
             Телефон: <a href="tel:+375291234567">+375 (29) 123-45-67</a><br>
             Email: <a href="mailto:info@autoprestige.by?subject=Вопрос">info@autoprestige.by</a>
         </address>
-        <p>
-            <a href="{% url 'content:privacy' %}">Политика конфиденциальности</a>
-        </p>
+        <p><a href="{% url 'content:privacy' %}">Политика конфиденциальности</a></p>
     </footer>
+
+<script src="{% static 'js/theme.js' %}"></script>
+<script src="{% static 'js/age-verification.js' %}"></script>
 </body>
 </html>

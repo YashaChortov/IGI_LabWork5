@@ -1,6 +1,21 @@
 {% extends 'base.html' %}
+{% block title %}Отзывы — АвтоПрестиж{% endblock %}
+
 {% block content %}
 <h2>Отзывы</h2>
+
+<!-- Сводная статистика -->
+{% if total_reviews %}
+<div class="review-stats">
+    <span class="review-stats__score">{{ avg_rating|floatformat:1 }}</span>
+    <span class="review-stats__stars">
+        {% for _ in "x"|rjust:avg_rating_rounded %}★{% endfor %}
+    </span>
+    <span class="review-stats__count">
+        Средний рейтинг на основе {{ total_reviews }} {{ reviews_word }}
+    </span>
+</div>
+{% endif %}
 
 {% if user.is_authenticated %}
 <h3>Оставить отзыв</h3>
@@ -24,7 +39,6 @@
                   placeholder="Расскажите о вашем опыте..." maxlength="1000"></textarea>
         <br><br>
 
-        <!-- Способ 1: <select> -->
         <label for="id_source">Как вы о нас узнали?</label><br>
         <select id="id_source" name="source">
             <option value="search">Поисковик</option>
@@ -36,7 +50,6 @@
         </select>
         <br><br>
 
-        <!-- Способ 2: <datalist> -->
         <label for="id_recommend">Порекомендуете друзьям?</label><br>
         <input type="text"
                id="id_recommend"
@@ -66,17 +79,26 @@
 <hr>
 
 {% for review in reviews %}
-<article>
+<article class="review">
     <header>
         <h3>{{ review.display_name }}</h3>
-        <small>(<time datetime="{{ review.created_at|date:'Y-m-d\TH:i:s' }}">
-            {{ review.created_at|date:"d/m/Y H:i" }}
-        </time>)</small>
+        <small>
+            <time datetime="{{ review.created_at|date:'Y-m-d\TH:i:s' }}">
+                {{ review.created_at|date:"d/m/Y H:i" }}
+            </time>
+        </small>
     </header>
-    <p>Оценка: {% for _ in "x"|rjust:review.rating %}★{% endfor %} ({{ review.rating }}/5)</p>
-    {% if review.content %}<p>{{ review.content }}</p>{% endif %}
-    <p><small>Как узнал: {{ review.get_source_display }}</small></p>
-    <p><small>Рекомендует: {{ review.recommend }}</small></p>
+    <p class="review-rating">
+        {% for _ in "x"|rjust:review.rating %}★{% endfor %}
+        <span>({{ review.rating }}/5)</span>
+    </p>
+    {% if review.content %}
+        <p>{{ review.content }}</p>
+    {% endif %}
+    <p class="review-meta">
+        Как узнал: {{ review.get_source_display }} ·
+        Рекомендует: {{ review.recommend }}
+    </p>
 </article>
 {% empty %}
 <p>Пока нет отзывов.</p>

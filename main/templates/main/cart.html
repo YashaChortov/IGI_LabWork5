@@ -1,61 +1,113 @@
 {% extends 'base.html' %}
-{% block title %}Корзина{% endblock %}
+{% load static %}
+
+{% block title %}Корзина — АвтоПрестиж{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+{% endblock %}
 
 {% block content %}
-<h2>Корзина</h2>
+
+<!-- Шапка -->
+<div class="cart-header">
+    <h2>Корзина</h2>
+    {% if items %}
+        <p class="cart-header__count">
+            Товаров: <strong>{{ items|length }}</strong>
+        </p>
+    {% endif %}
+</div>
 
 {% if items %}
-<table border="1">
-    <caption>Содержимое вашей корзины</caption>
+<table class="cart-table">
     <thead>
         <tr>
-            <th id="col-name">Название</th>
+            <th id="col-name">Товар</th>
             <th id="col-price">Цена</th>
             <th id="col-qty">Количество</th>
             <th id="col-sum">Сумма</th>
-            <th id="col-act">Действия</th>
+            <th id="col-act" aria-label="Действия"></th>
         </tr>
     </thead>
     <tbody>
         {% for item in items %}
         <tr>
-            <td headers="col-name">{{ item.product.name }}</td>
-            <td headers="col-price">{{ item.product.price }} BYN</td>
-            <td headers="col-qty">
-                <form method="post" action="{% url 'main:cart_update' item.product.pk %}" style="display:inline">
-                    {% csrf_token %}
-                    <button name="action" value="dec">−</button>
-                </form>
-                {{ item.qty }}
-                <form method="post" action="{% url 'main:cart_update' item.product.pk %}" style="display:inline">
-                    {% csrf_token %}
-                    <button name="action" value="inc">+</button>
-                </form>
+            <td headers="col-name">
+                <div class="cart-item">
+                    <div class="cart-item__image">
+                        <img src="https://dummyimage.com/140x140/1a1a1a/e63e50.png&text=P{{ item.product.pk }}"
+                             alt="Фото {{ item.product.name }}"
+                             loading="lazy">
+                    </div>
+                    <div class="cart-item__info">
+                        <span class="cart-item__name">{{ item.product.name }}</span>
+                        <span class="cart-item__type">{{ item.product.product_type.name }}</span>
+                    </div>
+                </div>
             </td>
-            <td headers="col-sum">{{ item.subtotal }} BYN</td>
+
+            <td headers="col-price" data-label="Цена" class="cart-price">
+                {{ item.product.price }} BYN
+            </td>
+
+            <td headers="col-qty" data-label="Количество">
+                <div class="cart-qty">
+                    <form method="post" action="{% url 'main:cart_update' item.product.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" name="action" value="dec" aria-label="Уменьшить">−</button>
+                    </form>
+                    <span class="cart-qty__value">{{ item.qty }}</span>
+                    <form method="post" action="{% url 'main:cart_update' item.product.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" name="action" value="inc" aria-label="Увеличить">+</button>
+                    </form>
+                </div>
+            </td>
+
+            <td headers="col-sum" data-label="Сумма" class="cart-subtotal">
+                {{ item.subtotal }} BYN
+            </td>
+
             <td headers="col-act">
                 <form method="post" action="{% url 'main:cart_remove' item.product.pk %}">
                     {% csrf_token %}
-                    <button type="submit">Удалить</button>
+                    <button type="submit" class="cart-remove" aria-label="Удалить товар" title="Удалить">✕</button>
                 </form>
             </td>
         </tr>
         {% endfor %}
     </tbody>
-    <tfoot>
-        <tr>
-            <td colspan="3"><strong>Итого:</strong></td>
-            <td colspan="2"><strong>{{ total }} BYN</strong></td>
-        </tr>
-    </tfoot>
 </table>
 
-<p>
-    <a href="{% url 'main:checkout' %}">💳 Оплатить</a>
-</p>
-<p><a href="{% url 'main:product_list' %}">← Назад к каталогу</a></p>
+<!-- Итог -->
+<div class="cart-summary">
+    <div>
+        <span class="cart-summary__label">Итого к оплате</span>
+        <span class="cart-summary__value">
+            {{ total }}<small>BYN</small>
+        </span>
+    </div>
+    <div class="cart-actions">
+        <a href="{% url 'main:product_list' %}" class="btn-continue">
+            ← Продолжить покупки
+        </a>
+        <a href="{% url 'main:checkout' %}" class="btn-checkout">
+            💳 Оплатить
+        </a>
+    </div>
+</div>
+
 {% else %}
-<p>Корзина пуста.</p>
-<p><a href="{% url 'main:product_list' %}">← Назад к каталогу</a></p>
+<!-- Пустая корзина -->
+<div class="cart-empty">
+    <span class="cart-empty__icon">🛒</span>
+    <h3>Корзина пуста</h3>
+    <p>Добавьте товары из каталога, чтобы оформить заказ.</p>
+    <a href="{% url 'main:product_list' %}" class="btn-checkout">
+        Перейти в каталог →
+    </a>
+</div>
 {% endif %}
+
 {% endblock %}

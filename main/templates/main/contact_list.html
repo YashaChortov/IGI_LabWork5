@@ -1,49 +1,92 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block title %}Контакты — АвтоПрестиж{% endblock %}
 
 {% block content %}
-<h2>Наши сотрудники</h2>
+<h1>Наши сотрудники</h1>
 
-<table>
-    <caption>Контактные данные сотрудников</caption>
+<div class="contacts-toolbar">
+  <button type="button" id="add-contact-btn" class="btn">Добавить сотрудника</button>
+  <div class="filter-box">
+    <input type="text" id="filter-input" placeholder="Поиск по имени...">
+    <button type="button" id="filter-btn" class="btn">Найти</button>
+  </div>
+</div>
+
+<div id="add-contact-form" class="modal">
+  <div class="modal-content">
+    <h3>Новый сотрудник</h3>
+    <form id="contact-form">
+      <label>ФИО <input type="text" name="full_name" required></label>
+      <label>Фото (URL) <input type="url" name="photo" placeholder="http://site.ru/index.html"></label>
+      <label>Описание работ <textarea name="description"></textarea></label>
+      <label>Телефон <input type="text" name="phone" placeholder="+375 (29) 111-22-33" maxlength="19"></label>
+      <label>Почта <input type="email" name="email" required></label>
+      <div id="validation-message" style="color: #c9354b; margin-bottom: 10px; font-weight: bold;"></div>
+      <div style="display:flex; gap: 10px;">
+          <button type="submit" class="btn" disabled>Добавить в таблицу</button>
+          <button type="button" id="cancel-add" class="btn btn-secondary">Отмена</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="table-wrapper">
+  <table id="contacts-table">
     <thead>
-        <tr>
-            <th id="h-photo">Фото</th>
-            <th id="h-name">ФИО</th>
-            <th id="h-pos">Должность</th>
-            <th id="h-phone">Телефон</th>
-            <th id="h-mail">Email</th>
-            <th id="h-desc">Описание работ</th>
-        </tr>
+      <tr>
+        <th><input type="checkbox" id="select-all"></th>
+        <th data-sort="full_name">ФИО <span class="sort-indicator"></span></th>
+        <th>Фото</th>
+        <th data-sort="description">Описание <span class="sort-indicator"></span></th>
+        <th data-sort="phone">Телефон <span class="sort-indicator"></span></th>
+        <th data-sort="email">Почта <span class="sort-indicator"></span></th>
+      </tr>
     </thead>
-    <tbody>
-        {% for contact in contacts %}
-        <tr>
-            <td headers="h-photo">
-                {% if contact.photo %}
-                    <img src="{{ contact.photo.url }}"
-                         alt="Фото {{ contact.employee.full_name }}"
-                         width="150" height="150" loading="lazy">
-                {% else %}
-                    Нет фото
-                {% endif %}
-            </td>
-            <td headers="h-name">{{ contact.employee.full_name }}</td>
-            <td headers="h-pos">{{ contact.employee.position }}</td>
-            <td headers="h-phone">
-                <a href="tel:{{ contact.employee.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ contact.employee.phone }}</a>
-            </td>
-            <td headers="h-mail">
-                <a href="mailto:{{ contact.employee.email }}">{{ contact.employee.email }}</a>
-            </td>
-            <td headers="h-desc">{{ contact.description|default:"—" }}</td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="6">Контакты пока не заполнены.</td>
-        </tr>
-        {% endfor %}
+    <tbody id="contacts-tbody">
+      {% for contact in contacts %}
+      <tr data-id="{{ contact.id }}"
+          data-full_name="{{ contact.employee.full_name }}"
+          data-description="{{ contact.description|default:'' }}"
+          data-phone="{{ contact.employee.phone }}"
+          data-email="{{ contact.employee.email }}">
+        <td><input type="checkbox" class="row-checkbox"></td>
+        <td>{{ contact.employee.full_name }}</td>
+        <td>
+            {% if contact.photo %}
+                <img src="{{ contact.photo.url }}" alt="Фото">
+            {% else %}
+                <img src="https://i.pravatar.cc/150?u={{ contact.pk }}" alt="Фото">
+            {% endif %}
+        </td>
+        <td>{{ contact.description|default:"—" }}</td>
+        <td>{{ contact.employee.phone }}</td>
+        <td>{{ contact.employee.email }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6">Контактов пока нет. Добавьте первого!</td></tr>
+      {% endfor %}
     </tbody>
-</table>
+  </table>
+</div>
+
+<div id="pagination" class="pagination"></div>
+
+<!-- ОБНОВЛЕННЫЙ БЛОК ПРЕМИРОВАНИЯ -->
+<div class="bonus-section" style="margin-top: 20px; padding: 15px; background: var(--bg-surface-2); border-radius: 8px;">
+  <button type="button" id="bonus-btn" class="btn" style="width: 100%; max-width: 300px;">Премировать выбранных</button>
+  <div id="bonus-message" class="bonus-message" style="margin-top: 15px; font-size: 1.1rem; color: var(--accent-bright); font-weight: bold;"></div>
+</div>
+
+<div id="detail-block" class="detail-block" style="display:none;"></div>
+
+<!-- ПРЕЛОАДЕР ИЗ ЛР2 (Три span'а обязательны для анимации) -->
+<div id="preloader" class="preloader" style="display: none;">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+<script src="{% static 'js/contacts.js' %}"></script>
 {% endblock %}

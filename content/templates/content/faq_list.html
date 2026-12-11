@@ -1,57 +1,171 @@
 {% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Словарь терминов — АвтоПрестиж{% endblock %}
+
 {% block content %}
-<h3>Словарь терминов</h3>
+<article class="faq-page">
+    <h2>Словарь терминов и понятий</h2>
 
-<h2>Заметки</h2>
-<p contenteditable="true"
-   title="Можно редактировать текст прямо здесь">
-    Этот блок доступен для редактирования. Попробуйте изменить текст — браузер позволит вводить и удалять символы. Однако для сохранения изменений нужен серверный обработчик.
-</p>
+    <p class="no-indent"><a href="#faq-end">Перейти в конец списка ↓</a></p>
 
-<p><a href="#faq-end">Перейти в конец списка ↓</a></p>
+    <blockquote cite="https://developer.mozilla.org/ru/docs/Web/HTML">
+        <p>HTML — это язык гипертекстовой разметки документов.</p>
+        <footer>— <cite>MDN Web Docs</cite></footer>
+    </blockquote>
 
-<blockquote cite="https://developer.mozilla.org/ru/docs/Web/HTML">
-    <p>HTML — это язык гипертекстовой разметки документов.</p>
-    <footer>— <cite>MDN Web Docs</cite></footer>
-</blockquote>
+    <p>
+        <dfn title="Веб-фреймворк">Django</dfn> — высокоуровневый Python-фреймворк.
+    </p>
+    <p>
+        Аббревиатура <abbr title="Content Management System">CMS</abbr> расшифровывается как система управления контентом.
+    </p>
 
-<p>
-    <dfn title="Веб-фреймворк">Django</dfn> — высокоуровневый Python-фреймворк.
-</p>
-<p>
-    Аббревиатура <abbr title="Content Management System">CMS</abbr> расшифровывается как система управления контентом.
-</p>
+    <h3>Часто задаваемые вопросы</h3>
 
-{% for item in faqs %}
-<details>
-    <summary>
-        {{ item.question }}
-        <small>(<time datetime="{{ item.added_at|date:'Y-m-d\TH:i:s' }}">{{ item.added_at|date:"d/m/Y" }}</time>)</small>
-    </summary>
-    <p>{{ item.answer }}</p>
-</details>
-{% empty %}
-<p>Вопросов пока нет.</p>
-{% endfor %}
+    {% for item in faqs %}
+    <details>
+        <summary>
+            {{ item.question }}
+            <small>(<time datetime="{{ item.added_at|date:'Y-m-d\TH:i:s' }}">{{ item.added_at|date:"d/m/Y" }}</time>)</small>
+        </summary>
+        <p>{{ item.answer }}</p>
+    </details>
+    {% empty %}
+    <p>Вопросов пока нет.</p>
+    {% endfor %}
 
-<h3>Пример листинга кода</h3>
-<pre><code>def hello():
+    <h3>Полезные термины</h3>
+    <ul class="styled-list">
+        <li><strong>HTML</strong> — язык гипертекстовой разметки</li>
+        <li><strong>CSS</strong> — каскадные таблицы стилей</li>
+        <li><strong>DOM</strong> — объектная модель документа</li>
+        <li><strong>HTTP</strong> — протокол передачи гипертекста</li>
+    </ul>
+
+    <h3>Пример листинга кода</h3>
+    <pre><code>def hello():
     print("Привет, мир!")</code></pre>
-<p>Результат: <samp>Привет, мир!</samp></p>
-<p>Введите в консоли: <kbd>python manage.py runserver</kbd></p>
-<p>Переменная <var>x</var> равна 10.</p>
+    <p class="no-indent">Результат: <samp>Привет, мир!</samp></p>
+    <p class="no-indent">Введите в консоли: <kbd>python manage.py runserver</kbd></p>
+    <p class="no-indent">Переменная <var>x</var> равна 10.</p>
 
-<h3>Стихотворение</h3>
-<p>
-    Я помню чудное мгновенье:<br>
-    Передо мной явилась ты,<br>
-    Как мимолётное виденье,<br>
-    Как гений чистой красоты.
-</p>
-<p>
-    Очень длинное слово для проверки переноса:
-    метоксихлор<wbr>диэтиламино<wbr>метил<wbr>бутил<wbr>амино<wbr>акридин
-</p>
+    <h3>Стихотворение</h3>
+    <p class="poem">
+        Я помню чудное мгновенье:<br>
+        Перед мной явилась ты,<br>
+        Как мимолётное виденье,<br>
+        Как гений чистой красоты.
+    </p>
+    <p>
+        Очень длинное слово для проверки переноса:
+        метоксихлор<wbr>диэтиламино<wbr>метил<wbr>бутил<wbr>амино<wbr>акридин
+    </p>
 
-<p id="faq-end"><a href="#">↑ Наверх</a></p>
+    <h3>Цитаты</h3>
+    <p>Цитата на французском: <q lang="fr">Ce que femme veut, Dieu le veut</q>.</p>
+    <p>Цитата на немецком: <q lang="de">Der Mensch, versuche die Götter nicht</q>.</p>
+    <p>Цитата на английском: <q lang="en">To be or not to be</q>.</p>
+
+    <p id="faq-end" class="no-indent"><a href="#">↑ Наверх</a></p>
+</article>
+
+<!-- ============================================================ -->
+<!-- ГЕНЕРАТОР ФОРМ (ЗАДАНИЕ 4, ВАРИАНТ 12)                        -->
+<!-- ============================================================ -->
+<hr style="margin: 3rem 0; border-color: var(--border);">
+<section class="form-generator-section">
+    <h2>Лабораторная работа: Генератор форм (Вариант 12)</h2>
+    <p>Создание поля пароля (<code>&lt;input type="password"&gt;</code>) с настраиваемыми атрибутами.</p>
+
+    <details style="background: var(--bg-surface-2); padding: 1rem; border-radius: 8px; border: 1px solid var(--border); margin-bottom: 2rem;">
+        <summary style="cursor: pointer; font-weight: bold; color: var(--accent); font-size: 1.1rem;">
+            Нажмите, чтобы открыть панель настройки
+        </summary>
+
+        <div style="margin-top: 1.5rem;">
+            <label style="display: flex; align-items: center; gap: 10px; font-weight: bold; margin-bottom: 1rem; cursor: pointer;">
+                <input type="checkbox" id="enable-generator" style="width: 20px; height: 20px;">
+                Включить генератор (создать элемент)
+            </label>
+
+            <div id="generator-panel" style="display: none; padding: 1.5rem; background: var(--bg-surface); border: 1px dashed var(--accent); border-radius: 8px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                    <label>Name (Имя): <input type="text" id="attr-name" placeholder="password_field" style="width:100%; margin-top:5px;"></label>
+                    <label>Placeholder: <input type="text" id="attr-placeholder" placeholder="Введите пароль..." style="width:100%; margin-top:5px;"></label>
+                    <label>Maxlength: <input type="number" id="attr-maxlength" min="1" placeholder="20" style="width:100%; margin-top:5px;"></label>
+                    <label>Minlength: <input type="number" id="attr-minlength" min="1" placeholder="8" style="width:100%; margin-top:5px;"></label>
+                    <label style="grid-column: 1 / -1;">Pattern: <input type="text" id="attr-pattern" placeholder="[A-Za-z0-9]{8,20}" style="width:100%; margin-top:5px;"></label>
+                    <label style="display: flex; align-items: center; gap: 10px; grid-column: 1 / -1;">
+                        <input type="checkbox" id="attr-required"> Required (Обязательное)
+                    </label>
+                </div>
+                <button type="button" id="create-element-btn" class="btn">Добавить поле на страницу</button>
+            </div>
+        </div>
+    </details>
+
+    <div id="generated-elements" style="display: flex; flex-direction: column; gap: 1rem;">
+        <!-- Сгенерированные поля будут здесь -->
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ЗАДАНИЕ: КЛАССЫ И НАСЛЕДОВАНИЕ (ВАРИАНТ 12)                  -->
+<!-- ============================================================ -->
+<hr style="margin: 3rem 0; border-color: var(--border);">
+<section class="classes-section">
+    <h2>Лабораторная работа: Классы и наследование</h2>
+    <p>Задача: Найти учеников, которые по всем предметам имеют отметки не ниже 4.</p>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+
+        <!-- ВАРИАНТ 1: ПРОТОТИПЫ -->
+        <div style="background: var(--bg-surface-2); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border);">
+            <h3>1. Прототипное наследование</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
+                <input type="text" id="proto-fname" placeholder="Имя" required>
+                <input type="text" id="proto-lname" placeholder="Фамилия" required>
+                <input type="number" id="proto-phys" placeholder="Физика (1-10)" min="1" max="10" required>
+                <input type="number" id="proto-math" placeholder="Математика (1-10)" min="1" max="10" required>
+                <input type="number" id="proto-lit" placeholder="Литература (1-10)" min="1" max="10" required>
+            </div>
+            <form id="proto-form">
+                <button type="button" id="proto-add" class="btn" style="width: 100%; margin-bottom: 10px;">Добавить ученика</button>
+            </form>
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <button type="button" id="proto-render-all" class="btn btn-secondary" style="flex: 1;">Показать всех</button>
+                <button type="button" id="proto-render-res" class="btn" style="flex: 1; background: #2f855a;">Найти отличников</button>
+            </div>
+            <div id="proto-output" style="background: var(--bg-surface); padding: 10px; border-radius: 4px; min-height: 100px;"></div>
+        </div>
+
+        <!-- ВАРИАНТ 2: ES6 CLASS -->
+        <div style="background: var(--bg-surface-2); padding: 1.5rem; border-radius: 8px; border: 1px solid var(--border);">
+            <h3>2. ES6 Классы (class/extends)</h3>
+            <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px;">
+                <input type="text" id="es6-fname" placeholder="Имя" required>
+                <input type="text" id="es6-lname" placeholder="Фамилия" required>
+                <input type="number" id="es6-phys" placeholder="Физика (1-10)" min="1" max="10" required>
+                <input type="number" id="es6-math" placeholder="Математика (1-10)" min="1" max="10" required>
+                <input type="number" id="es6-lit" placeholder="Литература (1-10)" min="1" max="10" required>
+            </div>
+            <form id="es6-form">
+                <button type="button" id="es6-add" class="btn" style="width: 100%; margin-bottom: 10px;">Добавить ученика</button>
+            </form>
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <button type="button" id="es6-render-all" class="btn btn-secondary" style="flex: 1;">Показать всех</button>
+                <button type="button" id="es6-render-res" class="btn" style="flex: 1; background: #2f855a;">Найти отличников</button>
+            </div>
+            <div id="es6-output" style="background: var(--bg-surface); padding: 10px; border-radius: 4px; min-height: 100px;"></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Подключение скрипта (в самом низу страницы) -->
+<script src="{% static 'js/classes-demo.js' %}"></script>
+
+<!-- СКРИПТ ГЕНЕРАТОРА -->
+<script src="{% static 'js/form-generator.js' %}"></script>
 {% endblock %}

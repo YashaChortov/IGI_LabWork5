@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Контакты — АвтоПрестиж{% endblock %}
+
+{% block content %}
+<h2>Наши сотрудники</h2>
+
+<ul class="contacts-flex">
+    {% for contact in contacts %}
+    <li>
+        {% if contact.photo %}
+            <img src="{{ contact.photo.url }}" alt="Фото {{ contact.employee.full_name }}">
+        {% else %}
+            <img src="https://i.pravatar.cc/300?u={{ contact.pk }}" alt="Фото {{ contact.employee.full_name }}">
+        {% endif %}
+        <h3>{{ contact.employee.full_name }}</h3>
+        <p><strong>{{ contact.employee.position }}</strong></p>
+        <p>{{ contact.description|default:"—" }}</p>
+        <p>
+            <a href="tel:{{ contact.employee.phone|cut:' '|cut:'('|cut:')'|cut:'-' }}">{{ contact.employee.phone }}</a>
+        </p>
+        <p><a href="mailto:{{ contact.employee.email }}">{{ contact.employee.email }}</a></p>
+    </li>
+    {% empty %}
+    <li>Контактов пока нет.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

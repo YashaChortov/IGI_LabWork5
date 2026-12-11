@@ -1,18 +1,19 @@
 {% extends 'base.html' %}
-
 {% block content %}
 <h2>О компании</h2>
 
 <article>
     <header>
-        <img src="{{ company.logo.url }}" alt="Логотип {{ company.name }}" width="200">
+        {% if company.logo %}
+            <img class="company-logo" src="{{ company.logo.url }}" alt="Логотип {{ company.name }}" width="200">
+        {% endif %}
         <h3>{{ company.name }}</h3>
     </header>
     <p>{{ company.description }}</p>
 </article>
 
 <h3>Видео о нас</h3>
-<video width="640" height="360" controls preload="metadata" poster="https://dummyimage.com/320x176/cc0000/fff&text=Video+About">
+<video width="640" height="360" controls preload="metadata" poster="https://dummyimage.com/640x360/0066cc/fff.png&text=Video">
     <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
     <source src="https://www.w3schools.com/html/mov_bbb.ogg" type="video/ogg">
     Ваш браузер не поддерживает видео.
@@ -35,11 +36,10 @@
 <pre>{{ company.requisites }}</pre>
 
 <h3>Сертификат</h3>
-<iframe src="https://example.com/certificate.pdf" width="600" height="400"
-        sandbox="allow-same-origin" title="Сертификат компании"></iframe>
-<blockquote>
+<div class="certificate">
+    <h3>Сертификат официального дилера</h3>
     <p>{{ company.certificate_text }}</p>
-</blockquote>
+</div>
 
 <h3>Карта</h3>
 <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=27.5,53.9,27.6,54.0"

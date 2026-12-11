@@ -13,12 +13,10 @@
         <figcaption>Иллюстрация к новости</figcaption>
     </figure>
 
-    <p>{{ article.summary }}</p>
-    <p>
-        <time datetime="{{ article.published_at|date:'Y-m-d\TH:i:s' }}">
-            <mark>{{ article.published_at|date:"d/m/Y H:i" }}</mark>
-        </time>
-    </p>
+    <p class="news-summary">{{ article.summary }}</p>
+    <p><time datetime="{{ article.published_at|date:'Y-m-d\TH:i:s' }}">
+        <mark>{{ article.published_at|date:"d/m/Y H:i" }}</mark>
+    </time></p>
     <a href="{% url 'content:news_detail' article.pk %}">Читать далее</a>
 </article>
 <hr>
@@ -26,9 +24,5 @@
 <p>Новостей пока нет.</p>
 {% endfor %}
 
-<p>
-    <a href="/media/banners/banner1_ETfQcF0.jpg" download="news-banner.jpg">
-        📥 Скачать баннер (download)
-    </a>
-</p>
+<p><a href="https://picsum.photos/1000/600" download="news-banner.jpg">📥 Скачать баннер (download)</a></p>
 {% endblock %}

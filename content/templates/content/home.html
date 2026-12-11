@@ -4,40 +4,38 @@
 {% block title %}Главная — АвтоПрестиж{% endblock %}
 
 {% block content %}
+
+<!-- Анимация: автомобиль -->
+<section class="car-scene" aria-label="Рекламная анимация">
+    <span class="car" aria-hidden="true">🚗</span>
+    <span class="car-splash" aria-hidden="true">💦</span>
+    <h2 class="car-title">АвтоПрестиж</h2>
+</section>
+
+<!-- Абзац с буквицей (класс lead) -->
 <article>
     <h2>Добро пожаловать в АвтоПрестиж</h2>
-    <p>Мы продаём <strong>автомобили</strong> и <em>мотоциклы</em> с <mark>1998 года</mark>.</p>
+    <p class="lead">
+        Мы продаём <strong>автомобили</strong> и <em>мотоциклы</em> с <mark>1998 года</mark>.
+    </p>
 </article>
 
-<!-- Рекламные баннеры с адаптивностью -->
-<section>
+<!-- Рекламные баннеры -->
+<!--
+<section class="banner">
     <h2>Акции</h2>
-
     {% if banners|length >= 2 %}
         <article>
             <h3>{{ banners.0.title }} / {{ banners.1.title }}</h3>
-
             <picture>
-                <!-- Узкий экран (телефон): баннер 2 -->
-                <source media="(max-width: 600px)"
-                        srcset="{{ banners.1.image.url }}">
-
-                <!-- Средний экран (планшет): баннер 3, если есть, иначе баннер 1 -->
+                <source media="(max-width: 600px)" srcset="{{ banners.1.image.url }}">
                 {% if banners|length >= 3 %}
-                    <source media="(max-width: 1200px)"
-                            srcset="{{ banners.2.image.url }}">
+                    <source media="(max-width: 1200px)" srcset="{{ banners.2.image.url }}">
                 {% endif %}
-
-                <!-- Широкий экран (десктоп): баннер 1 -->
-                <img src="{{ banners.0.image.url }}"
-                     alt="{{ banners.0.title }}"
-                     loading="lazy">
+                <img src="{{ banners.0.image.url }}" alt="{{ banners.0.title }}" loading="lazy">
             </picture>
-
-            <p>{{ banners.0.title }}</p>
         </article>
     {% elif banners %}
-        <!-- Один баннер: обычный вывод без адаптива -->
         {% for banner in banners %}
             <article>
                 <h3>{{ banner.title }}</h3>
@@ -53,38 +51,69 @@
         <p>Акций пока нет.</p>
     {% endif %}
 </section>
+-->
 
-<!-- Каталог -->
+<h2>Акции</h2>
+{% if banners %}
+<div class="slider"
+     data-loop="true"
+     data-navs="true"
+     data-pags="true"
+     data-auto="true"
+     data-delay="5"
+     data-stop-hover="true">
+  <div class="slides">
+    {% for banner in banners %}
+    <div class="slide" data-link="{{ banner.link|default:'' }}">
+      {% if banner.image %}
+      <img src="{{ banner.image.url }}" alt="{{ banner.title }}">
+      {% endif %}
+      <div class="caption">{{ banner.title }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <button class="slider-prev" aria-label="Назад">‹</button>
+  <button class="slider-next" aria-label="Вперёд">›</button>
+  <div class="slider-pagination"></div>
+  <div class="slider-counter"></div>
+</div>
+{% else %}
+<p>Акций пока нет.</p>
+{% endif %}
+
+<!-- Каталог товаров -->
 <section>
     <h2>Каталог товаров</h2>
-    <ul>
+    <ul class="product-grid">
         {% for product in products %}
-            <li>
+            <li data-product-id="{{ product.pk }}" data-product-price="{{ product.price }}">
                 <a href="{% url 'main:product_detail' product.pk %}">
                     <strong>{{ product.name }}</strong>
                 </a>
-                — {{ product.price }} BYN
+                <p>{{ product.price }} BYN</p>
             </li>
         {% empty %}
             <li>Товаров пока нет.</li>
         {% endfor %}
     </ul>
-    <p><a href="{% url 'main:product_list' %}">Смотреть весь каталог →</a></p>
+    <p class="no-indent"><a href="{% url 'main:product_list' %}">Смотреть весь каталог →</a></p>
 </section>
 
 <!-- Последняя статья -->
 {% if latest_article %}
 <section>
     <h2>Последняя новость</h2>
-    <article>
+    <article class="latest-article">
         <h3>{{ latest_article.title }}</h3>
         <p>{{ latest_article.summary }}</p>
-        <p>
+        <p class="no-indent">
             <time datetime="{{ latest_article.published_at|date:'Y-m-d\TH:i:s' }}">
                 {{ latest_article.published_at|date:"d/m/Y H:i" }}
             </time>
         </p>
-        <a href="{% url 'content:news_detail' latest_article.pk %}">Читать далее</a>
+        <p class="no-indent">
+            <a href="{% url 'content:news_detail' latest_article.pk %}">Читать далее</a>
+        </p>
     </article>
 </section>
 {% endif %}
@@ -92,7 +121,7 @@
 <!-- Партнёры -->
 <section>
     <h2>Наши партнёры</h2>
-    <ul>
+    <ul class="partners">
         {% for partner in partners %}
             <li>
                 <a href="{{ partner.site_url }}" target="_blank" rel="noopener">
@@ -110,4 +139,6 @@
         {% endfor %}
     </ul>
 </section>
+
+<script src="{% static 'js/slider.js' %}"></script>
 {% endblock %}
