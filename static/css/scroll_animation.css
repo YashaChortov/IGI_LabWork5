@@ -1,0 +1,45 @@
+
+/* Скрываем элементы только если JavaScript работает */
+.js-scroll-ready .product-card__reveal {
+    opacity: 0;
+    transform: translateY(60px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+/* Появление карточки */
+.js-scroll-ready .product-card__reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Последовательное появление */
+.catalog-grid .product-card:nth-child(3n+1) .product-card__reveal {
+    transition-delay: 0s;
+}
+
+.catalog-grid .product-card:nth-child(3n+2) .product-card__reveal {
+    transition-delay: 0.12s;
+}
+
+.catalog-grid .product-card:nth-child(3n) .product-card__reveal {
+    transition-delay: 0.24s;
+}
+
+/* Мобильная версия */
+@media (max-width: 700px) {
+    .catalog-grid .product-card .product-card__reveal {
+        transition-delay: 0s;
+    }
+}
+
+/* Настройки доступности */
+@media (prefers-reduced-motion: reduce) {
+    .js-scroll-ready .product-card__reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

@@ -431,3 +431,59 @@
 .product-card:hover::after {
     opacity: 1;
 }
+
+/* ---------- Кнопки синтеза речи ---------- */
+
+.product-card__speech {
+    padding: 0 1.2em 1.2em;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.speak-car {
+    display: block;
+    width: 100%;
+    padding: 0.7em 0.8em;
+
+    background: linear-gradient(
+        135deg,
+        var(--accent),
+        var(--accent-dark)
+    );
+
+    color: #fff;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+
+    font-family: var(--font-alt);
+    font-size: 0.85rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.speak-car:hover {
+    background: var(--accent-bright);
+    transform: translateY(-2px);
+}
+
+.stop-speech {
+    display: block;
+    margin: 1.5rem auto;
+    padding: 0.7em 1.5em;
+
+    background: transparent;
+    color: var(--text-primary);
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.stop-speech:hover {
+    color: var(--accent-bright);
+    border-color: var(--accent);
+}

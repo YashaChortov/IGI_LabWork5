@@ -1,10 +1,12 @@
+
 {% extends 'base.html' %}
 {% load static %}
 
 {% block title %}Каталог — АвтоПрестиж{% endblock %}
 
 {% block extra_css %}
-    <link rel="stylesheet" href="{% static 'css/catalog.css' %}">
+<link rel="stylesheet" href="{% static 'css/catalog.css' %}">
+<link rel="stylesheet" href="{% static 'css/car_approach.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -14,12 +16,63 @@
     <h2>Каталог товаров</h2>
     <p class="catalog-count">
         Найдено: <strong>{{ products|length }}</strong>
-        {% if products|length == 1 %}товар{% elif products|length < 5 %}товара{% else %}товаров{% endif %}
+        {% if products|length == 1 %}
+            товар
+        {% elif products|length < 5 %}
+            товара
+        {% else %}
+            товаров
+        {% endif %}
     </p>
 </div>
 
+
+<!-- Анимация приближения автомобиля -->
+<section class="car-approach" id="carApproach">
+
+    <div class="car-approach__sticky">
+
+        <div class="car-approach__background">
+            <span class="car-approach__light"></span>
+        </div>
+
+        <div class="car-approach__caption">
+            <span>АВТОПРЕСТИЖ</span>
+            <h2>Ваш автомобиль ждёт вас</h2>
+            <p>Выберите автомобиль своей мечты</p>
+        </div>
+
+        <div class="car-approach__car">
+            <img
+                src="{% static 'images/cars/car.png' %}"
+                alt="Автомобиль"
+                draggable="false">
+        </div>
+
+        <div class="car-approach__people">
+            <img
+                src="{% static 'images/cars/people.png' %}"
+                alt="Продавец и покупатель"
+                draggable="false">
+        </div>
+
+        <div class="car-approach__ground"></div>
+
+        <div class="car-approach__hint">
+            <span>Прокрутите страницу</span>
+            <span class="car-approach__arrow">↓</span>
+        </div>
+
+    </div>
+
+</section>
+
+
 <!-- Панель фильтров -->
-<form method="get" action="{% url 'main:product_list' %}" class="catalog-toolbar">
+<form method="get"
+      action="{% url 'main:product_list' %}"
+      class="catalog-toolbar">
+
     <label>
         Поиск
         <input type="search"
@@ -34,7 +87,9 @@
             <option value="">Все</option>
             {% for m in manufacturers %}
                 <option value="{{ m.pk }}"
-                        {% if current.manufacturer == m.pk|stringformat:"s" %}selected{% endif %}>
+                    {% if current.manufacturer == m.pk|stringformat:"s" %}
+                        selected
+                    {% endif %}>
                     {{ m.name }}
                 </option>
             {% endfor %}
@@ -47,7 +102,9 @@
             <option value="">Все</option>
             {% for t in product_types %}
                 <option value="{{ t.pk }}"
-                        {% if current.type == t.pk|stringformat:"s" %}selected{% endif %}>
+                    {% if current.type == t.pk|stringformat:"s" %}
+                        selected
+                    {% endif %}>
                     {{ t.name }}
                 </option>
             {% endfor %}
@@ -77,78 +134,146 @@
     <label>
         Сортировка
         <select name="sort">
-            <option value=""           {% if current.sort == '' %}selected{% endif %}>По умолчанию</option>
-            <option value="price_asc"  {% if current.sort == 'price_asc' %}selected{% endif %}>Цена ↑</option>
-            <option value="price_desc" {% if current.sort == 'price_desc' %}selected{% endif %}>Цена ↓</option>
-            <option value="name_asc"   {% if current.sort == 'name_asc' %}selected{% endif %}>Название А-Я</option>
-            <option value="name_desc"  {% if current.sort == 'name_desc' %}selected{% endif %}>Название Я-А</option>
+            <option value=""
+                {% if current.sort == '' %}selected{% endif %}>
+                По умолчанию
+            </option>
+
+            <option value="price_asc"
+                {% if current.sort == 'price_asc' %}selected{% endif %}>
+                Цена ↑
+            </option>
+
+            <option value="price_desc"
+                {% if current.sort == 'price_desc' %}selected{% endif %}>
+                Цена ↓
+            </option>
+
+            <option value="name_asc"
+                {% if current.sort == 'name_asc' %}selected{% endif %}>
+                Название А-Я
+            </option>
+
+            <option value="name_desc"
+                {% if current.sort == 'name_desc' %}selected{% endif %}>
+                Название Я-А
+            </option>
         </select>
     </label>
 
     <div class="catalog-toolbar__actions">
-        <button type="submit" class="btn-apply">Применить</button>
+        <button type="submit" class="btn-apply">
+            Применить
+        </button>
+
         {% if has_filters %}
-            <a href="{% url 'main:product_list' %}" class="btn-reset">Сбросить</a>
+            <a href="{% url 'main:product_list' %}"
+               class="btn-reset">
+                Сбросить
+            </a>
         {% endif %}
     </div>
+
 </form>
+
 
 <!-- Сетка товаров -->
 {% if products %}
+
 <ul class="catalog-grid">
+
     {% for product in products %}
+
     <li class="product-card"
         data-product-id="{{ product.pk }}"
         data-product-name="{{ product.name }}"
         data-product-price="{{ product.price }}">
 
-        <span class="product-card__type">{{ product.product_type.name }}</span>
+        <span class="product-card__type">
+            {{ product.product_type.name }}
+        </span>
 
         <div class="product-card__image">
-            <picture>
-                <source media="(max-width: 600px)"
-                        srcset="https://dummyimage.com/500x250/cc0000/fff.png&text={{ product.name|urlencode }} 1x,
-                                https://dummyimage.com/1000x500/cc0000/fff.png&text={{ product.name|urlencode }} 2x">
-                <source media="(max-width: 1200px)"
-                        srcset="https://dummyimage.com/1000x500/0066cc/fff.png&text={{ product.name|urlencode }} 1x,
-                                https://dummyimage.com/2000x1000/0066cc/fff.png&text={{ product.name|urlencode }} 2x">
 
-                <img src="https://dummyimage.com/1600x800/28a745/fff.png&text={{ product.name|urlencode }}"
-                     alt="Фото {{ product.name }}"
-                     loading="lazy">
-            </picture>
+            <img
+                src="https://dummyimage.com/1600x800/28a745/fff.png&text={{ product.name|urlencode }}"
+                alt="Фото {{ product.name }}"
+                loading="lazy">
+
         </div>
 
         <div class="product-card__body">
+
             <h3 class="product-card__title">
-                <a href="{% url 'main:product_detail' product.pk %}">{{ product.name }}</a>
+                <a href="{% url 'main:product_detail' product.pk %}">
+                    {{ product.name }}
+                </a>
             </h3>
-            <p class="product-card__manufacturer">{{ product.manufacturer.name }}</p>
+
+            <p class="product-card__manufacturer">
+                {{ product.manufacturer.name }}
+            </p>
 
             <div class="product-card__footer">
+
                 <p class="product-card__price">
-                    <span class="product-card__price-value">{{ product.price }}</span>
-                    <span class="product-card__price-currency">BYN</span>
+                    <span class="product-card__price-value">
+                        {{ product.price }}
+                    </span>
+                    <span class="product-card__price-currency">
+                        BYN
+                    </span>
                 </p>
-                <a href="{% url 'main:product_detail' product.pk %}" class="product-card__link">
+
+                <a href="{% url 'main:product_detail' product.pk %}"
+                   class="product-card__link">
                     Подробнее →
                 </a>
+
             </div>
+
+            <div class="product-card__speech">
+                <button
+                    type="button"
+                    class="speak-car"
+                    data-speech="Товар {{ product.name }}. Производитель {{ product.manufacturer.name }}. Стоимость {{ product.price }} белорусских рублей.">
+                    🔊 Прослушать описание
+                </button>
+            </div>
+
         </div>
+
     </li>
+
     {% endfor %}
+
 </ul>
+
+<button type="button" class="stop-speech">
+    ⏹ Остановить озвучивание
+</button>
+
 {% else %}
+
 <div class="catalog-empty">
     <span class="catalog-empty__icon">🔍</span>
     <h3>Ничего не найдено</h3>
     <p>Попробуйте изменить фильтры или сбросить их.</p>
-    <a href="{% url 'main:product_list' %}" class="btn-apply">Сбросить фильтры</a>
+    <a href="{% url 'main:product_list' %}" class="btn-apply">
+        Сбросить фильтры
+    </a>
 </div>
+
 {% endif %}
 
+
 <div id="catalog-pagination" class="pagination"></div>
+
+
+<!-- Скрипты -->
 <script src="{% static 'js/catalog-pagination.js' %}"></script>
 <script src="{% static 'js/product-tilt.js' %}"></script>
+<script src="{% static 'js/speech.js' %}"></script>
+<script src="{% static 'js/car_approach.js' %}"></script>
 
 {% endblock %}

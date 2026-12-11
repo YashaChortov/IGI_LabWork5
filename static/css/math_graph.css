@@ -1,0 +1,150 @@
+
+/* Математический раздел FAQ */
+
+.math-section {
+    margin-top: 3rem;
+    padding: 2rem;
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.math-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.math-header h2 {
+    color: var(--text-primary);
+}
+
+.math-header p {
+    color: var(--text-muted);
+}
+
+.math-formula {
+    padding: 1.2rem;
+    margin-bottom: 2rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.math-formula p {
+    margin-bottom: 0.5rem;
+}
+
+.math-formula .formula {
+    text-align: center;
+    font-size: 1.35rem;
+    font-family: Georgia, serif;
+    color: var(--accent-bright);
+}
+
+.math-table-container,
+.math-chart-container {
+    margin-top: 2rem;
+}
+
+.math-table-container h3,
+.math-chart-container h3 {
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.math-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    background: var(--bg-elevated);
+}
+
+.math-table th,
+.math-table td {
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+}
+
+.math-table th {
+    color: var(--accent-bright);
+    background: var(--bg-surface);
+}
+
+.math-table tr:hover {
+    background: var(--bg-hover);
+}
+
+.math-chart-container {
+    padding: 1.2rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.math-chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 430px;
+}
+
+.math-save-button {
+    display: block;
+    margin: 1.5rem auto 0;
+    padding: 0.8rem 1.5rem;
+    background: linear-gradient(
+        135deg,
+        var(--accent),
+        var(--accent-dark)
+    );
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.math-save-button:hover {
+    background: var(--accent-bright);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+    .math-section {
+        padding: 1rem;
+    }
+
+    .math-chart-wrapper {
+        height: 320px;
+    }
+
+    .math-table th,
+    .math-table td {
+        padding: 0.45rem;
+        font-size: 0.8rem;
+    }
+}
+
+
+.math-formula {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.math-formula__equation {
+    width: 100%;
+    padding: 1rem 0;
+    text-align: center;
+    font-size: 1.2rem;
+    overflow-x: auto;
+    color: var(--text-primary);
+}
+
+.math-formula__equation mjx-container {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+}

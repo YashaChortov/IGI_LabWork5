@@ -3,6 +3,10 @@
 
 {% block title %}Словарь терминов — АвтоПрестиж{% endblock %}
 
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/math_graph.css' %}">
+{% endblock %}
+
 {% block content %}
 <article class="faq-page">
     <h2>Словарь терминов и понятий</h2>
@@ -163,9 +167,129 @@
     </div>
 </section>
 
-<!-- Подключение скрипта (в самом низу страницы) -->
+
+<!-- Математическое исследование функции -->
+<section class="math-section">
+
+    <div class="math-header">
+        <h2>Математическое исследование функции</h2>
+
+        <p>
+            Сравнение разложения функции arcsin(x)
+            в степенной ряд с точным значением Math.asin(x).
+        </p>
+    </div>
+
+    <!-- Подключение MathJax 3 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['\\[', '\\]']]
+            },
+            chtml: {
+                scale: 1.1
+            },
+            startup: {
+                typeset: true
+            }
+        };
+    </script>
+
+    <script
+        id="MathJax-script"
+        async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+    <!-- Исходная математическая формула -->
+    <div class="math-formula">
+        <p><strong>Исследуемая функция:</strong></p>
+
+        <div class="math-formula__equation">
+            \[
+            \arcsin x =
+            \sum_{n=0}^{\infty}
+            \frac{(2n)!}{4^n(n!)^2(2n+1)}
+            x^{2n+1}
+            =
+            x+\frac{x^3}{6}+\frac{3x^5}{40}+\ldots,
+            \quad |x|<1
+            \]
+        </div>
+    </div>
+
+
+        <p>
+            Область сходимости: |x| &lt; 1
+        </p>
+    </div>
+
+    <!-- Таблица -->
+    <div class="math-table-container">
+
+        <h3>Таблица вычислений</h3>
+
+        <div class="table-responsive">
+
+            <table class="math-table">
+
+                <thead>
+                    <tr>
+                        <th>x</th>
+                        <th>n</th>
+                        <th>F(x)</th>
+                        <th>Math F(x)</th>
+                        <th>eps</th>
+                    </tr>
+                </thead>
+
+                <tbody id="mathTable">
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- График -->
+    <div class="math-chart-container">
+
+        <h3>Графическое сравнение функций</h3>
+
+        <p>
+            Синий цвет — вычисление с помощью ряда.
+            Красный цвет — точное значение Math.asin(x).
+        </p>
+
+        <div class="math-chart-wrapper">
+            <canvas id="mathChart"></canvas>
+        </div>
+
+        <button
+            type="button"
+            id="saveMathChart"
+            class="math-save-button">
+
+            Сохранить график
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- Подключение скрипта -->
 <script src="{% static 'js/classes-demo.js' %}"></script>
 
 <!-- СКРИПТ ГЕНЕРАТОРА -->
 <script src="{% static 'js/form-generator.js' %}"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3"></script>
+<script src="{% static 'js/math_graph.js' %}"></script>
+
 {% endblock %}

@@ -1,0 +1,236 @@
+
+/* =====================================================
+   АНИМАЦИЯ ПРИБЛИЖЕНИЯ АВТОМОБИЛЯ К ЛЮДЯМ
+   ===================================================== */
+
+.car-approach {
+    position: relative;
+    height: 180vh;
+    margin: 2rem 0 3rem;
+    isolation: isolate;
+}
+
+/* Закреплённая сцена */
+.car-approach__sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 480px;
+    max-height: 950px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #171b20;
+    isolation: isolate;
+}
+
+/* Фон */
+.car-approach__background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 65%,
+            rgba(100, 115, 130, 0.3),
+            transparent 65%
+        ),
+        linear-gradient(
+            180deg,
+            #242c35 0%,
+            #151a20 65%,
+            #090c10 100%
+        );
+}
+
+.car-approach__light {
+    position: absolute;
+    width: 60%;
+    height: 40%;
+    left: 20%;
+    bottom: 5%;
+
+
+}
+
+/* Заголовок сцены */
+.car-approach__caption {
+    position: absolute;
+    top: 8%;
+    left: 0;
+    width: 100%;
+    z-index: 5;
+    text-align: center;
+    padding: 0 15px;
+    pointer-events: none;
+}
+
+.car-approach__caption span {
+    color: var(--accent-bright);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.25em;
+}
+
+.car-approach__caption h2 {
+    color: #fff;
+    margin: 0.5rem 0;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.car-approach__caption p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.95rem;
+}
+
+/* Автомобиль */
+.car-approach__car {
+    position: absolute;
+    z-index: 2;
+
+    width: min(75%, 950px);
+    left: 50%;
+    top: 55%;
+
+    transform: translate(-50%, -50%) scale(0.25);
+    transform-origin: center center;
+
+    will-change: transform;
+}
+
+.car-approach__car img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Люди — всегда перед автомобилем */
+.car-approach__people {
+    position: absolute;
+    z-index: 4;
+
+    width: min(58%, 650px);
+    left: 50%;
+    bottom: 0;
+
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+.car-approach__people img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+    object-fit: contain;
+    object-position: bottom;
+    user-select: none;
+}
+
+/* Земля */
+.car-approach__ground {
+    position: absolute;
+    z-index: 3;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 12%;
+
+    background: linear-gradient(
+        180deg,
+        rgba(15, 18, 22, 0),
+        rgba(5, 7, 10, 0.9)
+    );
+
+    pointer-events: none;
+}
+
+/* Подсказка */
+.car-approach__hint {
+    position: absolute;
+    z-index: 6;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+
+    color: rgba(255,255,255,0.65);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.car-approach__arrow {
+    font-size: 1.5rem;
+    animation: carApproachArrow 1.5s infinite;
+}
+
+@keyframes carApproachArrow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+/* Планшеты */
+@media (max-width: 900px) {
+    .car-approach {
+        height: 160vh;
+    }
+
+    .car-approach__car {
+        width: 90%;
+        top: 53%;
+    }
+
+    .car-approach__people {
+        width: 75%;
+    }
+}
+
+/* Телефоны */
+@media (max-width: 600px) {
+    .car-approach {
+        height: 150vh;
+        margin: 1rem 0 2rem;
+    }
+
+    .car-approach__sticky {
+        min-height: 420px;
+        border-radius: 10px;
+    }
+
+    .car-approach__car {
+        width: 115%;
+        top: 52%;
+    }
+
+    .car-approach__people {
+        width: 100%;
+    }
+
+    .car-approach__caption {
+        top: 6%;
+    }
+
+    .car-approach__hint {
+        font-size: 0.65rem;
+    }
+}
+
+/* Отключение движения по настройкам пользователя */
+@media (prefers-reduced-motion: reduce) {
+    .car-approach__arrow {
+        animation: none;
+    }
+}
