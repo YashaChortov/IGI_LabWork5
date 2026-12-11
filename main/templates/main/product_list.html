@@ -7,6 +7,7 @@
 {% block extra_css %}
 <link rel="stylesheet" href="{% static 'css/catalog.css' %}">
 <link rel="stylesheet" href="{% static 'css/car_approach.css' %}">
+<link rel="stylesheet" href="{% static 'css/vin_decoder.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -176,6 +177,42 @@
 
 </form>
 
+<!-- внешнее REST API NHTSA для декодирования VIN-номеров автомобилей -->
+
+<section class="vin-checker">
+    <div class="vin-checker__content">
+        <h2>Проверка автомобиля по VIN</h2>
+
+        <p>
+            Введите VIN-код автомобиля, чтобы получить
+            информацию о его характеристиках из базы NHTSA.
+        </p>
+
+        <form id="vinForm" class="vin-checker__form">
+            <input
+                type="text"
+                id="vinInput"
+                maxlength="17"
+                minlength="17"
+                placeholder="Например, 1HGCM82633A004352"
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit" id="vinButton">
+                Проверить
+            </button>
+        </form>
+
+        <p id="vinStatus" class="vin-checker__status"></p>
+
+        <div id="vinResult" class="vin-checker__result" hidden>
+            <h3>Результат проверки</h3>
+            <div id="vinResultData"></div>
+        </div>
+    </div>
+</section>
+
 
 <!-- Сетка товаров -->
 {% if products %}
@@ -275,5 +312,6 @@
 <script src="{% static 'js/product-tilt.js' %}"></script>
 <script src="{% static 'js/speech.js' %}"></script>
 <script src="{% static 'js/car_approach.js' %}"></script>
+<script src="{% static 'js/vin_decoder.js' %}" defer></script>
 
 {% endblock %}

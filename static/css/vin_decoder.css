@@ -1,0 +1,310 @@
+
+/* =========================================
+   VIN CHECKER — STYLE.CSS INTEGRATION
+   ========================================= */
+
+.vin-checker {
+    margin: 35px 0;
+    padding: 30px;
+    color: var(--text-primary);
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.vin-checker__content {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Заголовки */
+
+.vin-checker h2 {
+    margin: 0 0 12px;
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.vin-checker h3 {
+    margin: 0 0 18px;
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    font-size: 19px;
+}
+
+.vin-checker p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* Поле ввода и кнопка */
+
+.vin-checker__form {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.vin-checker__form input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px 16px;
+
+    color: var(--text-primary);
+    background: var(--bg-body);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+
+    font-family: var(--font-main);
+    font-size: 15px;
+    text-transform: uppercase;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vin-checker__form input::placeholder {
+    color: var(--text-dim);
+}
+
+.vin-checker__form input:focus {
+    border-color: var(--accent-bright);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.vin-checker__form button {
+    padding: 13px 25px;
+
+    color: #ffffff;
+    background: var(--accent);
+
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+
+    font-family: var(--font-main);
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.vin-checker__form button:hover {
+    background: var(--accent-bright);
+    border-color: var(--accent-bright);
+    transform: translateY(-2px);
+}
+
+.vin-checker__form button:active {
+    transform: translateY(0);
+}
+
+.vin-checker__form button:disabled {
+    opacity: 0.55;
+    cursor: wait;
+    transform: none;
+}
+
+/* Статус */
+
+.vin-checker__status {
+    min-height: 22px;
+    margin: 15px 0 0;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* Блок результата */
+
+.vin-checker__result {
+    margin-top: 22px;
+    padding: 22px;
+
+    color: var(--text-primary);
+    background: var(--bg-surface-2);
+
+    border: 1px solid var(--border-soft);
+    border-radius: 9px;
+
+    animation: vin-appear 0.3s ease;
+}
+
+.vin-checker__result[hidden] {
+    display: none;
+}
+
+/* Строки характеристик */
+
+.vin-checker__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.vin-checker__row:last-child {
+    border-bottom: none;
+}
+
+.vin-checker__row strong {
+    flex: 0 0 40%;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.vin-checker__row span {
+    color: var(--text-primary);
+    text-align: right;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Анимация */
+
+@keyframes vin-appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   СВЕТЛАЯ ТЕМА
+   ========================================= */
+
+/* Поддерживаются распространённые варианты
+   переключения темы. */
+
+[data-theme="light"] .vin-checker,
+.light-theme .vin-checker,
+body.light .vin-checker,
+html[data-bs-theme="light"] .vin-checker {
+    --vin-light-bg: #ffffff;
+    --vin-light-surface: #f5f5f5;
+    --vin-light-input: #ffffff;
+    --vin-light-text: #242424;
+    --vin-light-muted: #666666;
+    --vin-light-border: #dddddd;
+
+    color: var(--vin-light-text);
+    background: var(--vin-light-bg);
+    border-color: var(--vin-light-border);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+}
+
+[data-theme="light"] .vin-checker h2,
+[data-theme="light"] .vin-checker h3,
+.light-theme .vin-checker h2,
+.light-theme .vin-checker h3,
+body.light .vin-checker h2,
+body.light .vin-checker h3,
+html[data-bs-theme="light"] .vin-checker h2,
+html[data-bs-theme="light"] .vin-checker h3 {
+    color: var(--vin-light-text);
+}
+
+[data-theme="light"] .vin-checker p,
+.light-theme .vin-checker p,
+body.light .vin-checker p,
+html[data-bs-theme="light"] .vin-checker p {
+    color: var(--vin-light-muted);
+}
+
+[data-theme="light"] .vin-checker__form input,
+.light-theme .vin-checker__form input,
+body.light .vin-checker__form input,
+html[data-bs-theme="light"] .vin-checker__form input {
+    color: var(--vin-light-text);
+    background: var(--vin-light-input);
+    border-color: var(--vin-light-border);
+}
+
+[data-theme="light"] .vin-checker__form input::placeholder,
+.light-theme .vin-checker__form input::placeholder,
+body.light .vin-checker__form input::placeholder,
+html[data-bs-theme="light"] .vin-checker__form input::placeholder {
+    color: #999999;
+}
+
+[data-theme="light"] .vin-checker__result,
+.light-theme .vin-checker__result,
+body.light .vin-checker__result,
+html[data-bs-theme="light"] .vin-checker__result {
+    color: var(--vin-light-text);
+    background: var(--vin-light-surface);
+    border-color: var(--vin-light-border);
+}
+
+[data-theme="light"] .vin-checker__row,
+.light-theme .vin-checker__row,
+body.light .vin-checker__row,
+html[data-bs-theme="light"] .vin-checker__row {
+    border-color: var(--vin-light-border);
+}
+
+[data-theme="light"] .vin-checker__row strong,
+.light-theme .vin-checker__row strong,
+body.light .vin-checker__row strong,
+html[data-bs-theme="light"] .vin-checker__row strong {
+    color: var(--vin-light-muted);
+}
+
+[data-theme="light"] .vin-checker__row span,
+.light-theme .vin-checker__row span,
+body.light .vin-checker__row span,
+html[data-bs-theme="light"] .vin-checker__row span {
+    color: var(--vin-light-text);
+}
+
+/* Адаптивность */
+
+@media (max-width: 600px) {
+    .vin-checker {
+        padding: 22px 16px;
+        margin: 25px 0;
+    }
+
+    .vin-checker h2 {
+        font-size: 21px;
+    }
+
+    .vin-checker__form {
+        flex-direction: column;
+    }
+
+    .vin-checker__form button {
+        width: 100%;
+    }
+
+    .vin-checker__result {
+        padding: 16px;
+    }
+
+    .vin-checker__row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .vin-checker__row strong {
+        flex: auto;
+    }
+
+    .vin-checker__row span {
+        text-align: left;
+    }
+}
